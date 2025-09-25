@@ -1,3 +1,14 @@
+# VerifyProofAggregation Contract
+
+This project contains a Solidity contract for verifying proof aggregations using the zkVerify system with RISC0 proving system.
+
+## Contract Overview
+
+The `verifyProofAggregation` contract provides functionality to verify aggregated proofs by:
+- Computing a leaf hash from the provided proof data
+- Verifying the proof against a Merkle tree using the zkVerify system
+- Supporting RISC0 proving system with version v1.1
+
 ## Foundry
 
 **Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
@@ -47,8 +58,21 @@ $ anvil
 
 ### Deploy
 
+First, copy the environment file and configure it:
 ```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+$ cp .env.example .env
+# Edit .env with your actual values
+```
+
+Deploy the VerifyProofAggregation contract:
+```shell
+$ forge script script/Deploy.s.sol:DeployScript --rpc-url $RPC_URL --broadcast --verify
+```
+
+Or deploy to a local network:
+```shell
+$ anvil # Start local node in another terminal
+$ forge script script/Deploy.s.sol:DeployScript --rpc-url http://localhost:8545 --broadcast
 ```
 
 ### Cast
